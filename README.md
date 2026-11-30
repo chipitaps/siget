@@ -204,4 +204,4 @@ pueden registrar movimientos sin conexión: así no quedan datos desactualizados
 
 ## Créditos
 
-Icono de la aplicación basado en `bolt` de [Lucide](https://lucide.dev) (licencia ISC).
+Icono de la aplicación (basado en `bolt`) e iconos de la interfaz tomados de [Lucide](https://lucide.dev) (licencia ISC).

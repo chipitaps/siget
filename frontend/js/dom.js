@@ -25,6 +25,8 @@ export function el(etiqueta, atributos = {}, ...hijos) {
 const formatoFecha = new Intl.DateTimeFormat('es-CO', {
   timeZone: 'America/Bogota', dateStyle: 'short', timeStyle: 'medium',
 });
+const formatoDia = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', day: 'numeric', month: 'short', year: 'numeric' });
+const formatoHora = new Intl.DateTimeFormat('es-CO', { timeZone: 'America/Bogota', timeStyle: 'medium' });
 const formatoNumero = new Intl.NumberFormat('es-CO');
 const formatoDinero = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 2, minimumFractionDigits: 0 });
 
@@ -32,6 +34,25 @@ export const fecha = (valor) => formatoFecha.format(new Date(valor));
 export const numero = (valor) => formatoNumero.format(valor);
 export const dinero = (valor) => formatoDinero.format(valor);
 export const conSigno = (valor) => (valor > 0 ? `+${numero(valor)}` : numero(valor));
+
+export function par(principal, detalle) {
+  return el('span', { class: 'par' }, el('span', {}, principal), el('small', {}, detalle));
+}
+
+export const momento = (valor) => par(formatoDia.format(new Date(valor)), formatoHora.format(new Date(valor)));
+
+export function referencia(id, codigo, nombre) {
+  return el('a', { class: 'referencia', href: `#/productos/${id}` }, el('b', {}, codigo), el('span', {}, nombre));
+}
+
+export function medidor(existencia, minimo) {
+  const tono = existencia === 0 ? 'malo' : existencia <= minimo ? 'alerta' : 'bueno';
+  const relleno = el('span', {});
+  relleno.style.width = `${Math.min(100, (existencia / Math.max(minimo * 2, 1)) * 100)}%`;
+  return el('span', { class: `medidor ${tono}` },
+    el('span', { class: 'cifras-medidor' }, el('b', {}, numero(existencia)), el('small', {}, `mín. ${numero(minimo)}`)),
+    el('span', { class: 'pista', 'aria-hidden': 'true' }, relleno));
+}
 
 export function estado(texto, tono) {
   return el('span', { class: `estado ${tono}` }, texto);
@@ -50,11 +71,11 @@ export const tipoMovimiento = (tipo) => {
   return estado(...tipos[tipo]);
 };
 
-export function tabla(columnas, filas, vacio = 'Sin registros') {
+export function tabla(columnas, filas, vacio = 'Sin registros', tipo = '') {
   if (!filas.length) {
     return el('p', { class: 'vacio' }, vacio);
   }
-  return el('div', { class: 'tabla' },
+  return el('div', { class: `tabla ${tipo}` },
     el('table', {},
       el('thead', {}, el('tr', {}, columnas.map((c) => el('th', { class: c.clase, scope: 'col' }, c.titulo)))),
       el('tbody', {}, filas.map((fila) =>

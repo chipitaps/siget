@@ -1,23 +1,42 @@
 import { api } from '../api.js';
-import { aviso, campo, el, enviar, fecha, numero, selector, tabla, tipoMovimiento } from '../dom.js';
+import { aviso, campo, el, enviar, momento, numero, referencia, selector, tabla, tipoMovimiento } from '../dom.js';
+import { icono } from '../iconos.js';
 
 export function tablaMovimientos(movimientos) {
   return tabla([
-    { titulo: 'N.º', clase: 'num', celda: (m) => m.id },
-    { titulo: 'Fecha y hora', celda: (m) => fecha(m.fecha) },
-    { titulo: 'Producto', celda: (m) => el('a', { href: `#/productos/${m.producto_id}`, title: m.producto }, m.codigo) },
+    { titulo: 'Producto', clase: 'cabeza', celda: (m) => referencia(m.producto_id, m.codigo, m.producto) },
     { titulo: 'Tipo', celda: (m) => tipoMovimiento(m.tipo) },
     { titulo: 'Cantidad', clase: 'num', celda: (m) => numero(m.cantidad) },
-    { titulo: 'Anterior', clase: 'num', celda: (m) => numero(m.existencia_anterior) },
-    { titulo: 'Resultante', clase: 'num', celda: (m) => el('strong', {}, numero(m.existencia_resultante)) },
+    {
+      titulo: 'Anterior → resultante',
+      clase: 'num',
+      celda: (m) => el('span', { class: 'salto' },
+        `${numero(m.existencia_anterior)} → `, el('b', {}, numero(m.existencia_resultante))),
+    },
+    { titulo: 'Fecha y hora', celda: (m) => momento(m.fecha) },
     { titulo: 'Responsable', celda: (m) => m.responsable },
     {
       titulo: 'Justificación',
+      clase: 'ancho',
       celda: (m) => (m.auditoria_id
         ? el('span', {}, m.justificacion, ' · ', el('a', { href: `#/auditorias/${m.auditoria_id}` }, `auditoría ${m.auditoria_id}`))
         : m.justificacion),
     },
-  ], movimientos, 'No hay movimientos para mostrar');
+  ], movimientos, 'No hay movimientos para mostrar', 'fichas');
+}
+
+function interruptor() {
+  const opcion = (valor, titulo, dibujo, marcada) => {
+    const control = el('input', { type: 'radio', name: 'tipo', value: valor });
+    control.checked = marcada;
+    return el('label', { class: `opcion ${valor.toLowerCase()}` }, control, el('span', {}, icono(dibujo), titulo));
+  };
+  const grupo = el('fieldset', { class: 'campo interruptor' },
+    el('legend', {}, 'Tipo'),
+    el('div', {},
+      opcion('ENTRADA', 'Entrada', 'entrada', true),
+      opcion('SALIDA', 'Salida', 'salida', false)));
+  return { grupo, valor: () => grupo.querySelector('input:checked').value };
 }
 
 export async function vistaMovimientos({ parametros }) {
@@ -26,7 +45,7 @@ export async function vistaMovimientos({ parametros }) {
   const opciones = [['', 'Selecciona una referencia'], ...productos.map((p) => [p.id, `${p.codigo} · ${p.nombre}`])];
 
   const producto = selector({ required: true }, opciones, preseleccion);
-  const tipo = selector({}, [['ENTRADA', 'Entrada'], ['SALIDA', 'Salida']]);
+  const tipo = interruptor();
   const cantidad = el('input', { type: 'number', required: true, min: 1, max: 1000000, step: 1, inputmode: 'numeric' });
   const justificacion = el('input', { required: true, minlength: 5, maxlength: 300, placeholder: 'Compra, venta, devolución…' });
   const disponible = el('output', {});
@@ -74,7 +93,7 @@ export async function vistaMovimientos({ parametros }) {
 
   const formulario = el('form', { class: 'registro' },
     campo('Referencia', producto),
-    campo('Tipo', tipo),
+    tipo.grupo,
     campo('Cantidad', cantidad),
     campo('Justificación', justificacion),
     el('div', { class: 'pie' }, disponible, el('button', { type: 'submit' }, 'Confirmar movimiento')),
@@ -85,7 +104,7 @@ export async function vistaMovimientos({ parametros }) {
       metodo: 'POST',
       cuerpo: {
         producto_id: Number(producto.value),
-        tipo: tipo.value,
+        tipo: tipo.valor(),
         cantidad: Number(cantidad.value),
         justificacion: justificacion.value,
       },

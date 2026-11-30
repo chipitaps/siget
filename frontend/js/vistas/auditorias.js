@@ -1,5 +1,6 @@
 import { api } from '../api.js';
-import { aviso, campo, conSigno, dialogo, el, enviar, estado, fecha, numero, selector, tabla } from '../dom.js';
+import { aviso, campo, conSigno, dialogo, el, enviar, estado, fecha, momento, numero, referencia, selector, tabla } from '../dom.js';
+import { icono } from '../iconos.js';
 
 const estadosDetalle = {
   SIN_DIFERENCIA: ['Sin diferencia', 'bueno'],
@@ -13,19 +14,19 @@ export async function vistaAuditorias() {
   return [
     el('div', { class: 'titulo' },
       el('h1', {}, 'Auditoría física'),
-      el('a', { class: 'boton', href: '#/auditorias/nueva' }, 'Nuevo conteo')),
+      el('a', { class: 'boton', href: '#/auditorias/nueva' }, icono('mas'), 'Nuevo conteo')),
     tabla([
-      { titulo: 'Auditoría', celda: (a) => el('a', { href: `#/auditorias/${a.id}` }, `N.º ${a.id}`) },
-      { titulo: 'Fecha y hora', celda: (a) => fecha(a.creada_en) },
+      { titulo: 'Auditoría', clase: 'cabeza', celda: (a) => el('a', { class: 'referencia', href: `#/auditorias/${a.id}` }, el('b', {}, `N.º ${a.id}`)) },
+      { titulo: 'Fecha y hora', celda: (a) => momento(a.creada_en) },
       { titulo: 'Responsable', celda: (a) => a.responsable },
-      { titulo: 'Observaciones', celda: (a) => a.observaciones },
+      { titulo: 'Observaciones', clase: 'ancho', celda: (a) => a.observaciones },
       { titulo: 'Productos', clase: 'num', celda: (a) => numero(a.productos) },
       { titulo: 'Diferencias', clase: 'num', celda: (a) => numero(a.diferencias) },
       {
         titulo: 'Estado',
         celda: (a) => (a.pendientes > 0 ? estado(`${a.pendientes} pendiente(s)`, 'alerta') : estado('Cerrada', 'bueno')),
       },
-    ], auditorias, 'Aún no hay conteos registrados'),
+    ], auditorias, 'Aún no hay conteos registrados', 'fichas'),
   ];
 }
 
@@ -111,14 +112,19 @@ export async function vistaAuditoria({ id, recargar }) {
     el('h1', {}, `Auditoría N.º ${auditoria.id}`),
     el('p', { class: 'nota' }, `${fecha(auditoria.creada_en)} · ${auditoria.responsable} · ${auditoria.observaciones}`),
     tabla([
-      { titulo: 'Producto', celda: (d) => el('a', { href: `#/productos/${d.producto_id}` }, `${d.codigo} · ${d.producto}`) },
+      { titulo: 'Producto', clase: 'cabeza', celda: (d) => referencia(d.producto_id, d.codigo, d.producto) },
       { titulo: 'Sistema', clase: 'num', celda: (d) => numero(d.existencia_sistema) },
       { titulo: 'Contado', clase: 'num', celda: (d) => numero(d.cantidad_contada) },
-      { titulo: 'Diferencia', clase: 'num', celda: (d) => el('strong', {}, conSigno(d.diferencia)) },
-      { titulo: 'Nota', celda: (d) => d.nota ?? '—' },
+      {
+        titulo: 'Diferencia',
+        clase: 'num',
+        celda: (d) => el('strong', { class: d.diferencia === 0 ? 'igual' : 'distinto' }, conSigno(d.diferencia)),
+      },
+      { titulo: 'Nota', clase: 'ancho', celda: (d) => d.nota ?? '—' },
       { titulo: 'Estado', celda: (d) => estado(...estadosDetalle[d.estado]) },
       {
         titulo: 'Resolución',
+        clase: 'ancho',
         celda: (d) => {
           if (d.estado === 'PENDIENTE') {
             return el('div', { class: 'acciones' },
@@ -128,6 +134,6 @@ export async function vistaAuditoria({ id, recargar }) {
           return d.resuelta_por ? `${d.resuelta_por}, ${fecha(d.resuelta_en)}: ${d.motivo_resolucion}` : '—';
         },
       },
-    ], auditoria.detalles),
+    ], auditoria.detalles, '', 'fichas'),
   ];
 }

@@ -1,5 +1,6 @@
 import { api } from '../api.js';
-import { aviso, campo, dialogo, el, enviar, estado, fecha, selector, tabla } from '../dom.js';
+import { aviso, campo, dialogo, el, enviar, estado, momento, selector, tabla } from '../dom.js';
+import { icono } from '../iconos.js';
 import { instalacion } from '../instalacion.js';
 
 export async function vistaUsuarios({ usuario, recargar }) {
@@ -16,17 +17,23 @@ export async function vistaUsuarios({ usuario, recargar }) {
   return [
     el('h1', {}, 'Usuarios'),
     tabla([
-      { titulo: 'Nombre', celda: (u) => u.nombre },
+      { titulo: 'Nombre', clase: 'cabeza', celda: (u) => el('b', {}, u.nombre) },
       { titulo: 'Usuario', celda: (u) => u.usuario },
       { titulo: 'Rol', celda: (u) => (u.rol === 'ADMINISTRADOR' ? 'Administrador' : 'Operador') },
       { titulo: 'Estado', celda: (u) => (u.activo ? estado('Activa', 'bueno') : estado('Inactiva', 'neutro')) },
-      { titulo: 'Creada', celda: (u) => fecha(u.creado_en) },
+      { titulo: 'Creada', celda: (u) => momento(u.creado_en) },
       {
         titulo: 'Gestión',
         celda: (u) => (u.id === usuario.id ? 'Tu cuenta' : el('button', { type: 'button', class: 'secundario', onclick: editar(u) }, 'Cambiar')),
       },
-    ], usuarios),
+    ], usuarios, '', 'fichas'),
   ];
+}
+
+function accion(codigo) {
+  const texto = codigo.replaceAll('_', ' ').toLowerCase();
+  const tono = /DENEGADO|FALLIDO|RECHAZADO|INACTIVA/.test(codigo) ? 'malo' : /AJUSTE|CONTEO/.test(codigo) ? 'info' : 'neutro';
+  return estado(texto[0].toUpperCase() + texto.slice(1), tono);
 }
 
 export async function vistaBitacora() {
@@ -35,12 +42,12 @@ export async function vistaBitacora() {
     el('h1', {}, 'Bitácora de seguridad'),
     el('p', { class: 'nota' }, 'Últimos 100 eventos'),
     tabla([
-      { titulo: 'Fecha y hora', celda: (e) => fecha(e.fecha) },
+      { titulo: 'Acción', clase: 'cabeza', celda: (e) => accion(e.accion) },
       { titulo: 'Usuario', celda: (e) => e.usuario ?? '—' },
-      { titulo: 'Acción', celda: (e) => e.accion.replaceAll('_', ' ') },
-      { titulo: 'Detalle', celda: (e) => e.detalle },
+      { titulo: 'Fecha y hora', celda: (e) => momento(e.fecha) },
+      { titulo: 'Detalle', clase: 'ancho', celda: (e) => e.detalle },
       { titulo: 'IP', celda: (e) => e.ip ?? '—' },
-    ], eventos),
+    ], eventos, '', 'fichas'),
   ];
 }
 
@@ -71,7 +78,7 @@ export async function vistaCuenta({ usuario, salir }) {
       el('a', { class: 'boton secundario', href: '#/bitacora' }, 'Bitácora')),
     el('p', { class: 'acciones' },
       instalar,
-      el('button', { type: 'button', onclick: salir }, 'Cerrar sesión')),
+      el('button', { type: 'button', onclick: salir }, icono('salir'), 'Cerrar sesión')),
     formulario,
   ];
 }

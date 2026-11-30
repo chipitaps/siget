@@ -1,5 +1,6 @@
 import { api } from './api.js';
 import { aviso, el } from './dom.js';
+import { icono } from './iconos.js';
 import './instalacion.js';
 import { vistaAcceso } from './vistas/acceso.js';
 import { vistaBitacora, vistaCuenta, vistaUsuarios } from './vistas/administracion.js';
@@ -35,8 +36,11 @@ function pintarMenu(activa) {
   }
   enlaces.push(['cuenta', 'Cuenta']);
   document.querySelector('#menu').replaceChildren(...enlaces.map(([ruta, titulo]) =>
-    el('a', { href: `#/${ruta}`, class: `m-${ruta}`, 'aria-current': ruta === activa ? 'page' : undefined }, titulo)));
-  document.querySelector('#sesion').textContent = `${usuario.nombre} (${usuario.rol === 'ADMINISTRADOR' ? 'admin' : 'operador'})`;
+    el('a', { href: `#/${ruta}`, class: `m-${ruta}`, 'aria-current': ruta === activa ? 'page' : undefined },
+      icono(ruta), el('span', {}, titulo))));
+  document.querySelector('#sesion').replaceChildren(
+    el('b', {}, usuario.nombre),
+    el('small', {}, usuario.rol === 'ADMINISTRADOR' ? 'Administrador' : 'Operador'));
 }
 
 async function salir() {
@@ -62,6 +66,7 @@ async function mostrar() {
   const [camino, consulta = ''] = location.hash.replace(/^#\/?/, '').split('?');
   document.querySelectorAll('dialog').forEach((d) => d.remove());
 
+  document.body.classList.toggle('dentro', Boolean(usuario));
   if (!usuario) {
     barra.hidden = true;
     contenido.replaceChildren(vistaAcceso(ingresar, camino === 'registro' ? 'registro' : 'ingreso'));

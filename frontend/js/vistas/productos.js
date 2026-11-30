@@ -1,5 +1,6 @@
 import { api } from '../api.js';
-import { aviso, campo, dialogo, dinero, el, nivelProducto, numero, selector, tabla } from '../dom.js';
+import { aviso, campo, dialogo, dinero, el, medidor, nivelProducto, numero, referencia, selector, tabla } from '../dom.js';
+import { icono } from '../iconos.js';
 import { tablaMovimientos } from './movimientos.js';
 
 async function editarProducto(producto, alGuardar) {
@@ -69,15 +70,14 @@ export async function vistaProductos({ usuario, parametros }) {
     resultados.replaceChildren(
       el('p', { class: 'conteo' }, `${numero(productos.length)} ${productos.length === 1 ? 'referencia' : 'referencias'}`),
       tabla([
-        { titulo: 'Código', celda: (p) => el('a', { href: `#/productos/${p.id}` }, p.codigo) },
-        { titulo: 'Nombre', celda: (p) => p.nombre },
+        { titulo: 'Producto', clase: 'cabeza', celda: (p) => referencia(p.id, p.codigo, p.nombre) },
         { titulo: 'Categoría', celda: (p) => p.categoria },
         { titulo: 'Medida', celda: (p) => p.medida },
         { titulo: 'Material', celda: (p) => p.material },
-        { titulo: 'Existencia', clase: 'num', celda: (p) => el('strong', {}, numero(p.existencia)) },
+        { titulo: 'Existencia', clase: 'barra-nivel', celda: (p) => medidor(p.existencia, p.stock_minimo) },
         { titulo: 'Venta', clase: 'num', celda: (p) => dinero(p.precio_venta) },
         { titulo: 'Estado', celda: nivelProducto },
-      ], productos, 'Ninguna referencia coincide con la búsqueda'));
+      ], productos, 'Ninguna referencia coincide con la búsqueda', 'fichas'));
   };
   const intentar = () => cargar().catch((error) => aviso(error.message, 'malo'));
 
@@ -93,7 +93,7 @@ export async function vistaProductos({ usuario, parametros }) {
       el('h1', {}, 'Productos'),
       usuario.rol === 'ADMINISTRADOR' && el('div', { class: 'acciones' },
         el('button', { type: 'button', class: 'secundario', onclick: nuevaCategoria }, 'Nueva categoría'),
-        el('button', { type: 'button', onclick: () => editarProducto(null, (id) => { location.hash = `#/productos/${id}`; }) }, 'Nuevo producto'))),
+        el('button', { type: 'button', onclick: () => editarProducto(null, (id) => { location.hash = `#/productos/${id}`; }) }, icono('mas'), 'Nuevo producto'))),
     el('div', { class: 'filtros' },
       campo('Buscar', busqueda), campo('Categoría', categoria), campo('Nivel', nivel), campo('Estado', situacion)),
     resultados,
@@ -127,7 +127,9 @@ export async function vistaProducto({ usuario, id, recargar }) {
         usuario.rol === 'ADMINISTRADOR' && el('button', { type: 'button', class: 'secundario', onclick: () => editarProducto(producto, recargar) }, 'Editar'),
         usuario.rol === 'ADMINISTRADOR' && el('button', { type: 'button', class: 'secundario', onclick: alternar }, producto.activo ? 'Desactivar' : 'Activar'))),
     el('div', { class: 'ficha' },
-      el('div', { class: 'existencia' }, el('strong', {}, numero(producto.existencia)), el('span', {}, 'en existencia'), nivelProducto(producto)),
+      el('div', { class: 'existencia' },
+        el('strong', {}, numero(producto.existencia)), el('span', {}, 'en existencia'),
+        medidor(producto.existencia, producto.stock_minimo), nivelProducto(producto)),
       el('dl', {},
         dato('Categoría', producto.categoria),
         dato('Medida', producto.medida),

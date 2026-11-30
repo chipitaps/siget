@@ -1,5 +1,6 @@
 import { api } from '../api.js';
 import { aviso, campo, el, enviar } from '../dom.js';
+import { icono } from '../iconos.js';
 
 export function vistaAcceso(alIngresar, modo = 'ingreso') {
   const registro = modo === 'registro';
@@ -33,12 +34,15 @@ export function vistaAcceso(alIngresar, modo = 'ingreso') {
 
   return el('section', { class: 'acceso' },
     el('div', { class: 'identidad' },
-      el('img', { src: '/iconos/icono.svg', alt: '', width: 56, height: 56 }),
+      el('span', { class: 'sello' }, icono('marca')),
       el('h1', {}, 'SIGET'),
       el('p', {}, 'Tornillería El Tornillo Maestro')),
-    formulario,
-    el('p', { class: 'cambio' },
-      registro
-        ? el('a', { href: '#/ingreso' }, 'Ya tengo cuenta')
-        : el('a', { href: '#/registro' }, 'Registrar un usuario')));
+    el('div', { class: 'entrada-cuenta' },
+      el('div', {},
+        el('h2', {}, registro ? 'Crear cuenta' : 'Iniciar sesión'),
+        formulario,
+        el('p', { class: 'cambio' },
+          registro
+            ? el('a', { href: '#/ingreso' }, 'Ya tengo cuenta')
+            : el('a', { href: '#/registro' }, 'Registrar un usuario')))));
 }
