@@ -83,10 +83,7 @@ comparar() {
     diferencias=0
     printf '\n%-22s %12s %12s  %s\n' "Tabla" "Actual" "Copia" "Resultado"
     for tabla in $TABLAS; do
-        filas_actual="-"
-        if existe "$actual"; then
-            filas_actual="$(consulta "$actual" "SELECT count(*) FROM $tabla")"
-        fi
+        filas_actual="$(consulta "$actual" "SELECT count(*) FROM $tabla" 2> /dev/null)" || filas_actual="-"
         filas_copia="$(consulta "$copia" "SELECT count(*) FROM $tabla")"
         resultado="coincide"
         [[ "$filas_actual" == "$filas_copia" ]] || { resultado="DIFIERE"; diferencias=1; }
@@ -163,5 +160,9 @@ if ! consulta postgres "ALTER DATABASE $NUEVA RENAME TO $BASE"; then
     exit 1
 fi
 borrar_base "$ANTERIOR"
+if [[ "$BASE" == "siget" ]]; then
+    systemctl start siget.service
+    echo "Backend: $(systemctl is-active siget.service)"
+fi
 
 echo "BASE RESTAURADA desde $(basename "$archivo")"
