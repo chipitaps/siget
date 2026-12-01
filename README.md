@@ -18,7 +18,7 @@ Proyecto integrador de Sistemas Operativos · IV semestre · FESC 2026-II
 **Alonso Esteban García Sandoval** · **Leyder Sebastian Penilla Rodríguez**<br>
 Docente: Robinson Damián Gómez Sánchez
 
-[Capturas](#capturas) · [Funciones](#funciones) · [Arquitectura](#arquitectura) · [Instalación](#instalación) · [Administración](#administración) · [Respaldos](#respaldos-y-restauración) · [Pruebas](#pruebas) · [Seguridad](#seguridad)
+[Capturas](#capturas) · [Funciones](#funciones) · [Arquitectura](#arquitectura) · [Base de datos](#base-de-datos) · [Instalación](#instalación) · [Administración](#administración) · [Respaldos](#respaldos-y-restauración) · [Pruebas](#pruebas) · [Seguridad](#seguridad)
 
 </div>
 
@@ -89,6 +89,117 @@ frontend/   PWA: páginas, manifest.webmanifest, sw.js, css/, js/ e iconos/
 deploy/     nginx/, systemd/, caddy/ y scripts/ de instalación y operación
 docs/       capturas de este documento
 ```
+
+## Base de datos
+
+Nueve tablas en PostgreSQL. El esquema está en [`001_esquema.sql`](database/migrations/001_esquema.sql) y los permisos en
+[`002_permisos.sql`](database/migrations/002_permisos.sql).
+
+```mermaid
+erDiagram
+    roles ||--o{ usuarios : "define"
+    usuarios ||--o{ sesiones : "abre"
+    usuarios |o--o{ bitacora : "genera"
+    categorias ||--o{ productos : "agrupa"
+    productos ||--o{ movimientos : "registra"
+    usuarios ||--o{ movimientos : "realiza"
+    usuarios ||--o{ auditorias : "crea"
+    auditorias ||--o{ auditoria_detalles : "contiene"
+    productos ||--o{ auditoria_detalles : "se cuenta en"
+    usuarios |o--o{ auditoria_detalles : "resuelve"
+    auditoria_detalles |o--o| movimientos : "origina el ajuste"
+
+    roles {
+        smallint id PK
+        text nombre UK
+    }
+    usuarios {
+        int id PK
+        text nombre
+        text usuario UK
+        text clave_hash
+        smallint rol_id FK
+        boolean activo
+        timestamptz creado_en
+    }
+    sesiones {
+        text token_hash PK
+        int usuario_id FK
+        timestamptz creada_en
+        timestamptz expira_en
+    }
+    categorias {
+        int id PK
+        text nombre UK
+    }
+    productos {
+        int id PK
+        text codigo UK
+        text nombre
+        int categoria_id FK
+        text medida
+        text material
+        text unidad_medida
+        numeric precio_compra
+        numeric precio_venta
+        int stock_minimo
+        int existencia
+        boolean activo
+        timestamptz creado_en
+        timestamptz actualizado_en
+    }
+    movimientos {
+        bigint id PK
+        int producto_id FK
+        text tipo
+        int cantidad
+        int existencia_anterior
+        int existencia_resultante
+        timestamptz fecha
+        int usuario_id FK
+        text justificacion
+        int auditoria_detalle_id FK, UK
+    }
+    auditorias {
+        int id PK
+        int creada_por FK
+        timestamptz creada_en
+        text observaciones
+    }
+    auditoria_detalles {
+        int id PK
+        int auditoria_id FK
+        int producto_id FK
+        int existencia_sistema
+        int cantidad_contada
+        int diferencia
+        text nota
+        text estado
+        int resuelta_por FK
+        timestamptz resuelta_en
+        text motivo_resolucion
+    }
+    bitacora {
+        bigint id PK
+        timestamptz fecha
+        int usuario_id FK
+        text accion
+        text detalle
+        text ip
+    }
+```
+
+| Regla | Cómo la garantiza la base |
+|---|---|
+| Código de producto único | Restricción `UNIQUE` |
+| Sin existencias negativas | `CHECK (existencia >= 0)` |
+| Saldo coherente en cada movimiento | `CHECK` según el tipo: entrada suma, salida resta, ajuste corrige |
+| Un ajuste siempre nace de un conteo | `CHECK` que exige el detalle de auditoría |
+| Una sola diferencia pendiente por producto | Índice único parcial |
+| Historial inalterable | Permisos de `siget_app` y disparadores |
+| Diferencia del conteo | Columna calculada: contado menos sistema |
+
+<sub>La tabla auxiliar <code>migraciones</code> registra los scripts ya aplicados.</sub>
 
 ## Instalación
 
