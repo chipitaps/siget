@@ -61,7 +61,7 @@ corre sobre Ubuntu con los servicios instalados directamente, **sin Docker ni co
 ## Arquitectura
 
 ```mermaid
-flowchart LR
+flowchart TD
     U["Navegador o PWA"] -->|HTTPS| N["Nginx"]
     N -->|archivos| W["/var/www/siget"]
     N -->|"/api · 127.0.0.1:3100"| B["Node.js + Express<br/>servicio siget"]
