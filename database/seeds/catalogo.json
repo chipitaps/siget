@@ -1,0 +1,31 @@
+{
+  "nota": "Los cinco primeros productos y sus cantidades vienen de la prueba de aceptación de la guía. Materiales, medidas, precios, stock mínimo y las demás referencias son datos de ejemplo.",
+  "categorias": ["Tornillo", "Tuerca", "Arandela", "Perno", "Remache", "Chazo", "Varilla roscada"],
+  "productos": [
+    ["TOR-001", "Tornillo hexagonal M6 × 20", "Tornillo", "M6 × 20 mm", "Acero galvanizado", "UNIDAD", 90, 180, 40, 100],
+    ["TUE-001", "Tuerca hexagonal M6", "Tuerca", "M6", "Acero galvanizado", "UNIDAD", 40, 90, 50, 200],
+    ["ARA-001", "Arandela plana M6", "Arandela", "M6", "Acero galvanizado", "UNIDAD", 20, 50, 50, 150],
+    ["PER-001", "Perno M8 × 40", "Perno", "M8 × 40 mm", "Acero grado 5", "UNIDAD", 320, 580, 30, 80],
+    ["REM-001", "Remache de aluminio", "Remache", "4 × 10 mm", "Aluminio", "UNIDAD", 35, 80, 100, 250],
+    ["TOR-002", "Tornillo autoperforante 8 × 1\"", "Tornillo", "8 × 1\"", "Acero zincado", "UNIDAD", 60, 130, 200, 850],
+    ["TOR-003", "Tornillo drywall 6 × 1-1/4\"", "Tornillo", "6 × 1-1/4\"", "Acero fosfatado", "CAJA", 11500, 17900, 10, 34],
+    ["TOR-004", "Tornillo para madera 4 × 30", "Tornillo", "4 × 30 mm", "Acero zincado", "PAQUETE", 3200, 5600, 15, 12],
+    ["TOR-005", "Tornillo Allen M5 × 16", "Tornillo", "M5 × 16 mm", "Acero inoxidable 304", "UNIDAD", 210, 420, 60, 140],
+    ["TUE-002", "Tuerca hexagonal M8", "Tuerca", "M8", "Acero galvanizado", "UNIDAD", 70, 140, 80, 320],
+    ["TUE-003", "Tuerca de seguridad M6", "Tuerca", "M6", "Acero con inserto de nailon", "UNIDAD", 95, 190, 60, 45],
+    ["TUE-004", "Tuerca mariposa M8", "Tuerca", "M8", "Acero zincado", "UNIDAD", 260, 500, 25, 0],
+    ["ARA-002", "Arandela plana M8", "Arandela", "M8", "Acero galvanizado", "UNIDAD", 30, 70, 100, 420],
+    ["ARA-003", "Arandela de presión M6", "Arandela", "M6", "Acero templado", "UNIDAD", 25, 60, 100, 90],
+    ["ARA-004", "Arandela plana M10", "Arandela", "M10", "Acero inoxidable 304", "UNIDAD", 140, 280, 50, 175],
+    ["PER-002", "Perno M10 × 60", "Perno", "M10 × 60 mm", "Acero grado 8", "UNIDAD", 780, 1350, 25, 60],
+    ["PER-003", "Perno coche 1/4\" × 2\"", "Perno", "1/4\" × 2\"", "Acero galvanizado", "UNIDAD", 240, 450, 40, 0],
+    ["PER-004", "Perno de anclaje 3/8\" × 3\"", "Perno", "3/8\" × 3\"", "Acero zincado", "UNIDAD", 950, 1700, 20, 18],
+    ["REM-002", "Remache de acero 4.8 × 12", "Remache", "4.8 × 12 mm", "Acero", "UNIDAD", 65, 130, 100, 300],
+    ["REM-003", "Remache ciego inoxidable 3.2 × 8", "Remache", "3.2 × 8 mm", "Acero inoxidable 304", "PAQUETE", 6800, 10500, 8, 20],
+    ["CHA-001", "Chazo plástico 1/4\"", "Chazo", "1/4\"", "Polietileno", "PAQUETE", 2100, 3900, 20, 55],
+    ["CHA-002", "Chazo expansivo 3/8\"", "Chazo", "3/8\"", "Acero zincado", "UNIDAD", 620, 1100, 30, 75],
+    ["VAR-001", "Varilla roscada 1/4\" × 1 m", "Varilla roscada", "1/4\" × 1 m", "Acero galvanizado", "UNIDAD", 2900, 5200, 10, 26],
+    ["VAR-002", "Varilla roscada 3/8\" × 1 m", "Varilla roscada", "3/8\" × 1 m", "Acero galvanizado", "UNIDAD", 5400, 8900, 10, 7],
+    ["VAR-003", "Varilla roscada M10 × 1 m", "Varilla roscada", "M10 × 1 m", "Acero inoxidable 304", "UNIDAD", 14800, 22500, 5, 11]
+  ]
+}

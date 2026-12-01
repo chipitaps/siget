@@ -1,0 +1,35 @@
+[Unit]
+Description=SIGET - backend de inventario
+After=network-online.target postgresql.service
+Wants=network-online.target postgresql.service
+
+[Service]
+Type=simple
+User=siget
+Group=siget
+WorkingDirectory=/opt/siget/backend
+EnvironmentFile=/etc/siget/siget.env
+ExecStart=/usr/local/bin/node src/server.js
+Restart=always
+RestartSec=3
+SyslogIdentifier=siget
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+
+MemoryMax=512M
+CPUQuota=100%
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

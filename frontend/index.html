@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SIGET · El Tornillo Maestro</title>
+  <meta name="description" content="Control de existencias y trazabilidad de la Tornillería El Tornillo Maestro">
+  <meta name="theme-color" content="#1d242b">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SIGET">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/iconos/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/iconos/icono-180.png">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <div id="sin-conexion" role="status" hidden>Sin conexión con el servidor. Los datos no se pueden consultar ni modificar.</div>
+  <header id="barra" hidden>
+    <a class="marca" href="#/panel"><img src="/iconos/icono.svg" alt="" width="28" height="28"><span>SIGET</span></a>
+    <nav id="menu" aria-label="Principal"></nav>
+    <a class="sesion" href="#/cuenta" id="sesion"></a>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <noscript>SIGET necesita JavaScript para funcionar.</noscript>
+  </main>
+  <div id="avisos" aria-live="polite"></div>
+</body>
+</html>

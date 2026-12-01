@@ -1,0 +1,16 @@
+[Unit]
+Description=SIGET - respaldo de la base de datos
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+User=postgres
+Group=postgres
+ExecStart=/opt/siget/deploy/scripts/respaldar.sh
+SyslogIdentifier=siget-respaldo
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/backups/siget

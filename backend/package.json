@@ -1,0 +1,21 @@
+{
+  "name": "siget-backend",
+  "version": "1.0.0",
+  "description": "SIGET - Sistema Integral de Gestión de Existencias y Trazabilidad",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "migrar": "node scripts/migrar.js",
+    "sembrar": "node scripts/sembrar.js",
+    "usuario": "node scripts/crear-usuario.js",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

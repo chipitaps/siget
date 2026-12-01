@@ -1,0 +1,10 @@
+[Unit]
+Description=SIGET - respaldo diario a las 2:00
+
+[Timer]
+OnCalendar=*-*-* 02:00:00
+RandomizedDelaySec=300
+Persistent=true
+
+[Install]
+WantedBy=timers.target
