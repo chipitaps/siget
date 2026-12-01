@@ -25,12 +25,9 @@ export function crearApp(pool, configuracion) {
   });
 
   app.get('/api/salud', async (req, res) => {
-    try {
-      await pool.query('SELECT 1');
-      res.json({ estado: 'ok', baseDatos: 'ok' });
-    } catch {
-      res.status(503).json({ estado: 'error', baseDatos: 'sin conexión' });
-    }
+    const conectada = await pool.query('SELECT 1').then(() => true, () => false);
+    const cuerpo = conectada ? { estado: 'ok', baseDatos: 'ok' } : { estado: 'error', baseDatos: 'sin conexión' };
+    res.status(conectada ? 200 : 503).type('json').send(`${JSON.stringify(cuerpo)}\n`);
   });
 
   app.use('/api', protegerOrigen, express.json({ limit: '50kb' }), cargarSesion(pool));
