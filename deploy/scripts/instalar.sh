@@ -43,7 +43,7 @@ if [[ "$PUERTO_HTTP" != "80" ]] && ! command -v nginx > /dev/null; then
     chmod 755 /usr/sbin/policy-rc.d
     trap 'rm -f /usr/sbin/policy-rc.d' EXIT
 fi
-export DEBIAN_FRONTEND=noninteractive
+export DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l
 apt-get update -qq
 apt-get install -y -qq nginx postgresql certbot openssl curl rsync ca-certificates xz-utils > /dev/null
 rm -f /usr/sbin/policy-rc.d
