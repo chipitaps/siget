@@ -39,7 +39,15 @@ fi
 
 paso "Paquetes del sistema"
 if [[ "$PUERTO_HTTP" != "80" ]] && ! command -v nginx > /dev/null; then
-    printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d
+    cat > /usr/sbin/policy-rc.d <<'POLITICA'
+#!/bin/sh
+for argumento in "$@"; do
+    case "$argumento" in
+        nginx | nginx.service) exit 101 ;;
+    esac
+done
+exit 0
+POLITICA
     chmod 755 /usr/sbin/policy-rc.d
     trap 'rm -f /usr/sbin/policy-rc.d' EXIT
 fi
@@ -218,6 +226,12 @@ if [[ "$TLS" == "letsencrypt" && ! -f "$en_uso/fullchain.pem" ]]; then
     escribir_nginx "$en_uso/fullchain.pem" "$en_uso/privkey.pem"
     nginx -t
     systemctl reload nginx
+fi
+
+if [[ "$TLS" == "letsencrypt" ]]; then
+    paso "Renovación automática del certificado"
+    systemctl enable --now certbot.timer > /dev/null 2>&1
+    systemctl is-active certbot.timer
 fi
 
 paso "Comprobación"
