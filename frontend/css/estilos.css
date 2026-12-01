@@ -291,6 +291,13 @@ dialog .acciones { justify-content: flex-end; margin-top: .5rem; }
 .aviso { background: var(--barra); color: #fff; padding: .85rem 1.1rem; border-left: 5px solid #4fcb85; box-shadow: 0 8px 24px rgb(10 14 20 / .28); font-weight: 550; }
 .aviso.malo { border-left-color: #ff7a70; }
 
+body main.caida { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-height: 100vh; max-width: none; padding: 2rem 1.25rem; background: var(--barra); color: #fff; text-align: center; }
+.caida .codigo { margin: .5rem 0 0; font-size: clamp(5rem, 18vw, 9rem); font-weight: 800; line-height: 1; color: var(--marca); }
+.caida h1 { font-size: 1.8rem; }
+.caida p { margin: 0; max-width: 34rem; color: var(--barra-suave); }
+.caida .boton { margin: 1rem 0 .25rem; min-width: 12rem; }
+.caida .espera { font-size: .82rem; }
+
 @media (max-width: 1180px) {
   .columnas { grid-template-columns: 1fr; gap: 0; }
   .registro { grid-template-columns: 1fr 1fr; }

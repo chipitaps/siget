@@ -20,7 +20,11 @@ export async function api(ruta, { metodo = 'GET', cuerpo } = {}) {
     banda().hidden = false;
     throw new ErrorApi(0, 'No hay conexión con el servidor');
   }
-  banda().hidden = ![502, 503, 504].includes(respuesta.status);
+  if ([502, 504].includes(respuesta.status)) {
+    location.replace('/502.html');
+    throw new ErrorApi(respuesta.status, 'El servidor de SIGET no está respondiendo');
+  }
+  banda().hidden = respuesta.status !== 503;
   const datos = respuesta.status === 204 ? null : await respuesta.json().catch(() => null);
   if (respuesta.ok) {
     return datos;

@@ -1,8 +1,9 @@
-const cache = 'siget-v2';
+const cache = 'siget-v3';
 
 const archivos = [
   '/',
   '/index.html',
+  '/502.html',
   '/manifest.webmanifest',
   '/css/estilos.css',
   '/js/app.js',
@@ -10,6 +11,7 @@ const archivos = [
   '/js/dom.js',
   '/js/iconos.js',
   '/js/instalacion.js',
+  '/js/reintentar.js',
   '/js/vistas/acceso.js',
   '/js/vistas/administracion.js',
   '/js/vistas/auditorias.js',

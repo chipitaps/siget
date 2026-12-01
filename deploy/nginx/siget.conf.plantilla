@@ -36,6 +36,7 @@ server {
     ssl_session_tickets off;
 
     error_page 497 =301 https://__DESTINO_HTTPS__$request_uri;
+    error_page 502 503 504 /502.html;
 
     add_header Content-Security-Policy "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
     add_header X-Content-Type-Options "nosniff" always;
@@ -74,6 +75,10 @@ server {
     location = /manifest.webmanifest {
         types { }
         default_type application/manifest+json;
+        expires -1;
+    }
+
+    location = /502.html {
         expires -1;
     }
 
