@@ -67,7 +67,9 @@ existe() {
 }
 
 borrar_base() {
-    como_postgres dropdb --if-exists --force "$1"
+    if existe "$1"; then
+        como_postgres dropdb --force "$1"
+    fi
 }
 
 cargar_en() {
@@ -140,10 +142,15 @@ if [[ "$respuesta" != "RESTAURAR" ]]; then
     exit 1
 fi
 
+conservar_anterior="no"
 if [[ "$BASE" == "siget" ]]; then
     if existe "$BASE"; then
-        systemctl start siget-respaldo.service
-        echo "Respaldo de seguridad de los datos actuales creado"
+        if systemctl start siget-respaldo.service; then
+            echo "Respaldo de seguridad de los datos actuales creado"
+        else
+            conservar_anterior="si"
+            echo "No se pudo respaldar los datos actuales: se conservarán en la base $ANTERIOR" >&2
+        fi
     fi
     systemctl stop siget.service
     trap 'borrar_base "$NUEVA"; systemctl start siget.service' EXIT
@@ -159,7 +166,7 @@ if ! consulta postgres "ALTER DATABASE $NUEVA RENAME TO $BASE"; then
     echo "No se pudo activar la copia; se dejaron los datos anteriores" >&2
     exit 1
 fi
-borrar_base "$ANTERIOR"
+[[ "$conservar_anterior" == "si" ]] || borrar_base "$ANTERIOR"
 if [[ "$BASE" == "siget" ]]; then
     systemctl start siget.service
     echo "Backend: $(systemctl is-active siget.service)"
