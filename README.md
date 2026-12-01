@@ -97,6 +97,7 @@ Nueve tablas en PostgreSQL. El esquema está en [`001_esquema.sql`](database/mig
 
 ```mermaid
 erDiagram
+    direction LR
     roles ||--o{ usuarios : "define"
     usuarios ||--o{ sesiones : "abre"
     usuarios |o--o{ bitacora : "genera"
