@@ -31,7 +31,7 @@ Navegador / PWA ──HTTPS──> Nginx ──┬── archivos estáticos (/v
 
 | Capa | Tecnología |
 |---|---|
-| Sistema operativo | Ubuntu Server 24.04 LTS (también instalable en 26.04) |
+| Sistema operativo | Ubuntu Server 24.04 LTS (versión probada) |
 | Servidor web y proxy inverso | Nginx |
 | Backend | Node.js 22 o superior (probado con 24), Express 5, `pg` |
 | Base de datos | PostgreSQL 16 |
@@ -52,7 +52,7 @@ deploy/       nginx/, systemd/, caddy/ y scripts/ (instalar, respaldar, restaura
 
 ## Instalación en un servidor Ubuntu
 
-Requisitos: Ubuntu Server 24.04 o superior, acceso `sudo` y salida a Internet.
+Requisitos: Ubuntu Server 24.04 LTS, acceso `sudo` y salida a Internet.
 
 ```bash
 sudo apt update && sudo apt install -y git
