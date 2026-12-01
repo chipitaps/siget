@@ -189,12 +189,19 @@ servicio responde.
 ```bash
 sudo systemctl start siget-respaldo.service
 systemctl list-timers siget-respaldo.timer
+sudo bash /opt/siget/deploy/scripts/restaurar.sh --verificar
 sudo bash /opt/siget/deploy/scripts/restaurar.sh
-sudo bash /opt/siget/deploy/scripts/restaurar.sh /var/backups/siget/ARCHIVO.dump --produccion
+sudo bash /opt/siget/deploy/scripts/restaurar.sh siget_AAAA-MM-DD_HH-MM-SS.dump
 ```
 
-Sin opciones, `restaurar.sh` carga la copia más reciente en una base temporal, la compara con producción y la elimina.
-Con `--produccion` reemplaza la base real después de pedir confirmación y de sacar un respaldo previo.
+| Comando | Efecto |
+|---|---|
+| `restaurar.sh --verificar [ARCHIVO]` | Carga la copia en una base temporal, la compara y la elimina. No toca los datos |
+| `restaurar.sh` | Restaura la copia **más reciente** |
+| `restaurar.sh ARCHIVO` | Restaura la copia indicada (ruta completa o solo el nombre) |
+
+Antes de restaurar comprueba la huella SHA-256, carga la copia aparte, muestra las diferencias y pide escribir
+`RESTAURAR`. Después saca un respaldo de seguridad y solo entonces cambia una base por la otra.
 
 Las copias quedan en el mismo servidor. Conviene descargarlas a otro equipo; contienen los hashes de las contraseñas.
 
